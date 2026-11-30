@@ -12,6 +12,7 @@
       "gRPC",
       "Kafka",
       "PostgreSQL",
+      "Redis",
       "Docker",
       "Allure"
     ],
@@ -22,12 +23,46 @@
       "gRPC",
       "Kafka",
       "PostgreSQL",
+      "Redis",
       "Docker"
     ],
     "featured": true,
     "art": "api",
     "secondary_label": "Test report",
     "secondary_url": "https://barbaron86.github.io/isolation-api-tests/"
+  },
+  {
+    "slug": "e2e",
+    "name": "autotest-e2e",
+    "category": "End-to-End Testing",
+    "description": "End-to-end scenarios for QA Course App with reusable page objects, typed API clients, generated test data, and Allure diagnostics.",
+    "desktop": [
+      "Python",
+      "Pytest",
+      "Playwright",
+      "HTTPX",
+      "Pydantic",
+      "Faker",
+      "Allure",
+      "Loguru",
+      "Ruff",
+      "Poetry"
+    ],
+    "mobile": [
+      "Python",
+      "Pytest",
+      "Playwright",
+      "HTTPX",
+      "Pydantic",
+      "Faker",
+      "Allure",
+      "Loguru",
+      "Ruff"
+    ],
+    "featured": false,
+    "art": "e2e",
+    "secondary_label": "Test report",
+    "secondary_url": "https://barbaron86.github.io/autotest-e2e/"
   },
   {
     "slug": "api",

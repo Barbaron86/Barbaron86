@@ -25,8 +25,8 @@ To add a project, append one object:
 - `slug` is a unique lowercase asset filename prefix; keep it stable when renaming a repository.
 - `name` is the repository name under `Barbaron86`. The Source code button's repository link is generated automatically.
 - `secondary_label` and `secondary_url` optionally add a second button for a distinct project resource. Supply both fields together and use an HTTPS URL; omit both to show only Source code.
-- `mobile` must be a subset of `desktop` with at most seven technologies.
-- `art` selects a reusable illustration: `api` (cubes), `http` (HTTP request and validated JSON response), `load` (chart), or `ui` (windows, also the default).
+- `desktop` supports at most ten technologies and is also used for tablet layouts. `mobile` must be a subset of `desktop` with at most nine technologies. Badges wrap according to their width; every stack must fit the card.
+- `art` selects a reusable illustration: `api` (cubes), `http` (HTTP request and validated JSON response), `e2e` (connected UI and API panels), `load` (chart), or `ui` (windows, also the default).
 - `featured` is optional and defaults to `false`; at most one project may be featured.
 - New technology labels get a neutral glass badge automatically. Assign their category in `technologies.json` to use the shared category color.
 
@@ -43,7 +43,7 @@ Project content and illustrations are decorative; the two footer buttons provide
 "secondary_url": "https://example.com/report/"
 ```
 
-Current resources are the isolation, API, and UI projects' Allure reports and the latest published Locust report. Each link uses the project's stable report entry.
+Current resources are the isolation, E2E, API, and UI projects' Allure reports and the latest published Locust report. Each link uses the project's stable report entry.
 
 The generator draws a complete board once per layout, including the outer surface, each card's frame, and both buttons. `board_slice()` crops that same scene for the header, card bodies, and two independently linked footer images. The footer boundary is a whole SVG pixel inside the button gap. Image dimensions and `viewBox` extents are identical integers; `preserveAspectRatio="none"` on the crops prevents separate aspect-ratio letterboxing after browser subpixel rounding.
 
@@ -69,7 +69,7 @@ The narrow portrait-tablet range deliberately uses the compact composition becau
 
 Tablet cards have their own text wrapping, full technology stack, and smaller illustrations aligned with the visible top of the first description line. The Featured badge sits next to the project title. Media queries inside the SVG select compact, medium, and wide content at displayed body-image widths of 560px and 700px. They keep typography and icons restrained as the tablet composition grows. The compact profile is the default; minimum-width overrides cover fractional widths without gaps, including browser zoom. These styles are inside the SVG assets, not CSS attached to the README.
 
-Mobile retains its configured subset of at most seven technologies. Desktop retains the horizontal illustration on the right and uses 22-unit description text to remain readable at its lower switching boundary. If GitHub changes the profile's sidebar or container widths, remeasure the available content before changing `MOBILE_MEDIA` and `TABLET_MEDIA`.
+Mobile retains its configured subset of at most nine technologies. Desktop retains the horizontal illustration on the right and uses 22-unit description text to remain readable at its lower switching boundary. If GitHub changes the profile's sidebar or container widths, remeasure the available content before changing `MOBILE_MEDIA` and `TABLET_MEDIA`.
 
 ## Technology categories
 

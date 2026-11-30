@@ -18,6 +18,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BEGIN = '<!-- BEGIN MY PROJECTS -->'
 END = '<!-- END MY PROJECTS -->'
+DESKTOP_TECHNOLOGY_LIMIT = 10
+MOBILE_TECHNOLOGY_LIMIT = 9
 
 
 @dataclass(frozen=True)
@@ -56,11 +58,13 @@ def load_projects(path: Path) -> tuple[Project, ...]:
             raise ValueError(f'Invalid GitHub repository name: {p.name}')
         if not p.category or not p.description or not p.desktop or not p.mobile:
             raise ValueError(f'Missing project content: {p.name}')
-        if len(p.mobile) > 7 or not set(p.mobile).issubset(p.desktop):
-            raise ValueError(f'Mobile stack must contain at most seven desktop technologies: {p.name}')
+        if len(p.desktop) > DESKTOP_TECHNOLOGY_LIMIT:
+            raise ValueError(f'Desktop stack must contain at most {DESKTOP_TECHNOLOGY_LIMIT} technologies: {p.name}')
+        if len(p.mobile) > MOBILE_TECHNOLOGY_LIMIT or not set(p.mobile).issubset(p.desktop):
+            raise ValueError(f'Mobile stack must contain at most {MOBILE_TECHNOLOGY_LIMIT} desktop technologies: {p.name}')
         if any(not isinstance(label, str) or not label for label in p.desktop):
             raise ValueError(f'Invalid technology label: {p.name}')
-        if p.art not in ('api', 'http', 'load', 'ui') or not isinstance(p.featured, bool):
+        if p.art not in ('api', 'http', 'load', 'ui', 'e2e') or not isinstance(p.featured, bool):
             raise ValueError(f'Invalid art or featured value: {p.name}')
         if (p.secondary_label is None) != (p.secondary_url is None):
             raise ValueError(f'Secondary action requires both label and URL: {p.name}')
@@ -223,6 +227,12 @@ def icon(prefix: str, slug: str, x: int, y: int, size: int) -> str:
         result += f'''<path d="M17 60A29 29 0 1 1 63 60" fill="none" stroke="url(#{prefix}-blue)" stroke-width="4"/>
 <path d="M20 48 25 46M23 29 28 32M40 20V26M57 29 52 32M60 48 55 46" stroke="#a3c7ff" stroke-width="3" stroke-linecap="round"/>
 <path d="M40 47 54 31" stroke="#7eaaff" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="47" r="5" fill="#9ac9ff"/>'''
+    elif slug == 'e2e':
+        result += f'''<rect x="12" y="13" width="47" height="25" rx="5" fill="url(#{prefix}-glass)" stroke="#9bdcff" stroke-width="1.5"/>
+<path d="M13 21H58M20 28H31M20 32H41M35 39v9m-4-4 4 4 4-4" fill="none" stroke="#9bdcff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="22" y="49" width="44" height="20" rx="5" fill="#17474c" fill-opacity=".65" stroke="#89dfc5" stroke-width="1.5"/>
+<path d="M30 56h-3v6h3m8-6h3v6h-3m10-3 4 4 7-8" fill="none" stroke="#adf7d5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 58h4V30H60m4-4-4 4 4 4" fill="none" stroke="#b59bff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'''
     else:
         result += f'''<rect x="18" y="20" width="44" height="32" rx="3" fill="#278afb" opacity=".4" filter="url(#{prefix}-glow)"/>
 <rect x="18" y="20" width="44" height="32" rx="3" fill="#142d52" stroke="url(#{prefix}-blue)" stroke-width="3"/>
@@ -268,6 +278,30 @@ def illustration(prefix: str, slug: str, x: int = 653, y: int = 20, scale: float
 <path d="m123 56 7 7 13-14" fill="none" stroke="#b6ffe0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 {text('SCHEMA VALIDATED', 58, 250, 10, '#b7d8ee', 600)}'''
+    elif slug == 'e2e':
+        result += f'''<rect x="16" y="15" width="174" height="104" rx="12" fill="url(#{prefix}-glass)" stroke="#69bddd" stroke-opacity=".55"/>
+<rect x="26" y="24" width="174" height="104" rx="12" fill="#132d4e" fill-opacity=".85" stroke="#a4d5ff"/>
+<rect x="26" y="24" width="174" height="104" rx="12" fill="url(#{prefix}-glass)"/>
+<path d="M27 49H199" stroke="#a4cfff" stroke-opacity=".4"/>
+<circle cx="39" cy="37" r="3" fill="#cc9df9"/><circle cx="50" cy="37" r="3" fill="#8abaff"/><circle cx="61" cy="37" r="3" fill="#99def0"/>
+{text('UI', 76, 41, 12, '#d5e7ff', 600)}
+<rect x="38" y="61" width="150" height="53" rx="8" fill="url(#{prefix}-glass)" stroke="#8dbdf4" stroke-opacity=".5"/>
+<rect x="47" y="70" width="38" height="35" rx="6" fill="url(#{prefix}-violet)" stroke="#afa9fa"/>
+<path d="m51 82 15-7 15 7-15 7Zm6 4v8q9 7 18 0v-8" fill="#c9e6ff" fill-opacity=".85"/>
+<path d="M98 76H173M98 85H143" stroke="#9ccaff" stroke-width="4" stroke-linecap="round"/>
+<rect x="148" y="95" width="29" height="10" rx="4" fill="url(#{prefix}-blue)"/>
+<path d="M113 129v34m-6-6 6 6 6-6" fill="none" stroke="#8bdeff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 205h12V85h-11m5-5-5 5 5 5" fill="none" stroke="#b59bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="175" width="174" height="77" rx="12" fill="url(#{prefix}-glass)" stroke="#a08de9" stroke-opacity=".6"/>
+<rect x="26" y="166" width="174" height="77" rx="12" fill="#132d4e" fill-opacity=".85" stroke="#b8bbff"/>
+<rect x="26" y="166" width="174" height="77" rx="12" fill="url(#{prefix}-glass)"/>
+<path d="M27 191H199" stroke="#a4cfff" stroke-opacity=".4"/>
+<circle cx="39" cy="179" r="3" fill="#cc9df9"/><circle cx="50" cy="179" r="3" fill="#8abaff"/><circle cx="61" cy="179" r="3" fill="#99def0"/>
+{text('API', 76, 183, 12, '#d5e7ff', 600)}
+<path d="M47 202h-4v8l-3 4 3 4v8h4m49-24h4v8l3 4-3 4v8h-4" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M55 209H88M55 219H80" stroke="#88b9ef" stroke-width="3" stroke-linecap="round"/>
+<circle cx="157" cy="216" r="17" fill="#236b62" fill-opacity=".5" stroke="#92e6ca"/>
+<path d="m148 216 6 6 12-13" fill="none" stroke="#adf7d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'''
     elif slug == 'load':
         result += '<g stroke="#6c7ad9" stroke-dasharray="2 5" opacity=".35">'
         for x in (35, 82, 130, 177):
@@ -323,8 +357,9 @@ def render_card(project: Project, layout: str) -> str:
     metrics = LAYOUTS[layout]
     width, height, body_height = metrics.card_width, metrics.card_height, metrics.body_height
     technologies = project.mobile if mobile else project.desktop
-    if mobile and len(technologies) > 7:
-        raise ValueError('Mobile cards support at most seven technologies')
+    technology_limit = MOBILE_TECHNOLOGY_LIMIT if mobile else DESKTOP_TECHNOLOGY_LIMIT
+    if len(technologies) > technology_limit:
+        raise ValueError(f'{layout.capitalize()} cards support at most {technology_limit} technologies')
     result = start_svg(prefix, width, height, project.name + ' — ' + project.category,
                        project.description + ' Technologies: ' + ', '.join(technologies) + '.')
     if layout == 'tablet':
